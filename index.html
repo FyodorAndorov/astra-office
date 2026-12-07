@@ -1,17 +1,17 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="th" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Astra Office — ดาวน์โหลดชุดออฟฟิศสไตล์ macOS สำหรับ Windows</title>
+    <title>Astra Office — ดาวน์โหลดชุดโปรแกรมสำนักงานครบวงจรสำหรับ Windows</title>
     <meta
       name="description"
-      content="ดาวน์โหลด Astra Office ฟรี — ชุดซอฟต์แวร์สำนักงานครบวงจร AstraDoc, AstraPresent และ AstraSheet อิงมาตรฐาน Microsoft Office พร้อมตัวติดตั้งไฟล์เดียวสไตล์ macOS"
+      content="ดาวน์โหลด Astra Office ฟรี — ชุดซอฟต์แวร์สำนักงาน AstraDoc, AstraPresent และ AstraSheet รองรับไฟล์ .docx, .pptx, .xlsx, PDF พร้อมตัวติดตั้งไฟล์เดียวและระบบอัปเดตในตัว"
     />
-    <meta property="og:title" content="Astra Office v2.0.0 — Modern Office Suite for Windows" />
+    <meta property="og:title" content="Astra Office v2.1.0 — Unified Desktop Office Suite" />
     <meta
       property="og:description"
-      content="AstraDoc (แทน Word), AstraPresent (แทน PowerPoint & Canva), AstraSheet (แทน Excel) — ติดตั้งง่ายในไฟล์เดียว ฟรี ใช้งานออฟไลน์ 100%"
+      content="AstraDoc, AstraPresent และ AstraSheet — ติดตั้งง่ายในไฟล์เดียว รองรับเปิดไฟล์ .docx/.pptx/.xlsx ใช้งานออฟไลน์ 100% พร้อมระบบอัปเดตอัตโนมัติ"
     />
     <meta property="og:image" content="./icon.png" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
@@ -28,25 +28,59 @@
     <div class="ambient-glow glow-1" aria-hidden="true"></div>
     <div class="ambient-glow glow-2" aria-hidden="true"></div>
 
-    <!-- Translucent macOS Glass Navbar -->
+    <!-- Live Update Notification Banner -->
+    <div class="update-bar" id="update-banner" hidden>
+      <div class="container update-bar-inner">
+        <div class="update-bar-msg">
+          <span class="update-pill-tag" data-i18n="upd.newTag">อัปเดตใหม่</span>
+          <span id="update-banner-text">Astra Office v2.1.0 พร้อมให้ดาวน์โหลดแล้ว — เปิดไฟล์ .pptx/.ppsx และอัปเดตในโปรแกรมได้ทันที</span>
+        </div>
+        <div class="update-bar-actions">
+          <a href="#changelog" class="ub-link" data-i18n="upd.viewLog">ดูบันทึกการพัฒนา</a>
+          <a href="#download" class="ub-cta" id="update-banner-dl" data-i18n="upd.dlNow">ดาวน์โหลด</a>
+          <button class="ub-close" id="update-banner-close" type="button" aria-label="Dismiss">×</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Translucent Glass Navbar -->
     <header class="navbar">
       <div class="container nav-inner">
         <a href="#top" class="brand">
           <img src="./icon.png" alt="Astra Office" class="brand-icon" width="32" height="32" />
           <div class="brand-text">
             <strong>Astra Office</strong>
-            <span class="version-pill" id="nav-version">v2.0.0</span>
+            <span class="version-pill" id="nav-version">v2.1.0</span>
           </div>
         </a>
 
         <nav class="nav-links" aria-label="Primary">
           <a href="#suite" data-i18n="nav.suite">ชุดโปรแกรม</a>
           <a href="#ecosystem" data-i18n="nav.ecosystem">เครือ Astra</a>
+          <a href="#changelog" data-i18n="nav.changelog">บันทึกการพัฒนา</a>
           <a href="#install" data-i18n="nav.install">วิธีติดตั้ง</a>
-          <a href="#requirements" data-i18n="nav.req">สเปกเครื่อง</a>
         </nav>
 
         <div class="nav-actions">
+          <div class="notif-wrap">
+            <button class="pill-btn notif-btn" id="notif-btn" type="button" title="Update Notifications" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-dot" id="notif-dot"></span>
+            </button>
+            <div class="notif-popover" id="notif-popover" hidden>
+              <div class="np-head">
+                <strong data-i18n="upd.notifTitle">การแจ้งเตือนอัปเดต</strong>
+                <span class="version-pill" id="np-version">v2.1.0</span>
+              </div>
+              <p class="np-summary" id="np-summary">เปิดไฟล์นำเสนอ .pptx/.ppsx โดยตรง และระบบตรวจอัปเดตทันทีในโปรแกรม</p>
+              <ul class="np-list" id="np-list"></ul>
+              <div class="np-foot">
+                <a href="#changelog" class="np-link" id="np-view-all" data-i18n="upd.allLog">ดูบันทึกการพัฒนาทั้งหมด</a>
+                <a href="#download" class="cta-btn xs" id="np-dl-btn" data-i18n="upd.dlNow">ดาวน์โหลด</a>
+              </div>
+            </div>
+          </div>
+
           <button class="pill-btn" id="theme-toggle" type="button" title="Toggle Dark/Light">
             <span id="theme-icon">☾</span>
           </button>
@@ -65,17 +99,17 @@
         <div class="container hero-inner">
           <div class="hero-badge">
             <span class="dot-live"></span>
-            <span id="hero-badge-text" data-i18n="hero.badge">เวอร์ชัน 2.0.0 พร้อมดาวน์โหลด • Windows 10/11 (64-bit) • ฟรี 100%</span>
+            <span id="hero-badge-text" data-i18n="hero.badge">เวอร์ชัน 2.1.0 พร้อมดาวน์โหลด • Windows 10/11 (64-bit) • ฟรี 100%</span>
           </div>
 
           <h1 class="hero-title" data-i18n="hero.title">
-            ชุดออฟฟิศครบวงจรสไตล์ macOS<br />
-            <span class="grad-text">แทนที่ Word, PowerPoint และ Excel</span>
+            ชุดซอฟต์แวร์สำนักงานยุคใหม่<br />
+            <span class="grad-text">เอกสาร พรีเซนเทชัน และตารางคำนวณในชุดเดียว</span>
           </h1>
 
           <p class="hero-sub" data-i18n="hero.sub">
-            ทำงานเอกสาร พรีเซนเทชัน และสเปรดชีตได้ครบจบในชุดเดียว รองรับไฟล์ .docx, .pptx, .xlsx, PDF และฟอนต์ Windows
-            ปรับขนาดฟอนต์อิงตามมาตรฐาน Microsoft Office พร้อมตัวติดตั้งไฟล์เดียวแบบไม่ต้องใช้สิทธิ์ Admin
+            ครบทั้ง AstraDoc, AstraPresent และ AstraSheet ในดีไซน์สะอาดตาใช้งานง่าย รองรับการเปิดและส่งออกไฟล์มาตรฐานสากล
+            .docx, .pptx, .ppsx, .xlsx และ PDF พร้อมฟอนต์ระบบ Windows ตัวติดตั้งไฟล์เดียว และระบบอัปเดตทันทีในตัวโปรแกรม
           </p>
 
           <!-- Primary Download Actions -->
@@ -83,14 +117,14 @@
             <a class="cta-btn lg" id="primary-download-btn" href="#">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <div class="cta-stack">
-                <strong data-i18n="hero.dlTitle">ดาวน์โหลดสำหรับ Windows</strong>
-                <span id="download-meta">Astra-Office-Setup-2.0.0.exe • 86.89 MB</span>
+                <strong data-i18n="hero.dlTitle">ดาวน์โหลด Astra Office สำหรับ Windows</strong>
+                <span id="download-meta">Astra-Office-Setup-2.1.0.exe • 86.90 MB</span>
               </div>
             </a>
 
-            <a class="ghost-btn lg" id="releases-link" href="#install">
+            <a class="ghost-btn lg" id="releases-link" href="#changelog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span data-i18n="hero.releases">รุ่นทั้งหมด &amp; วิธีติดตั้ง</span>
+              <span data-i18n="hero.releases">บันทึกการพัฒนา &amp; รุ่นทั้งหมด</span>
             </a>
           </div>
 
@@ -104,23 +138,27 @@
               <span class="check-ico">✓</span>
               <span data-i18n="hero.noadmin">ติดตั้ง Per-User ไม่ติด UAC</span>
             </span>
+            <span class="verify-chip">
+              <span class="check-ico">✓</span>
+              <span data-i18n="hero.autoUpdate">อัปเดตได้ทันทีในโปรแกรม</span>
+            </span>
             <span class="verify-chip" id="download-count-chip" hidden>
               <span class="check-ico">↓</span>
               <span id="download-count-text">0 downloads</span>
             </span>
             <button class="verify-chip copy-sha" id="copy-sha-btn" type="button" title="Click to copy SHA-256">
               <span class="sha-label">SHA-256:</span>
-              <code id="sha-short">66B7F184…FB05114</code>
+              <code id="sha-short">—</code>
               <span class="copy-tag" id="copy-sha-status" data-i18n="hero.copy">คัดลอก</span>
             </button>
           </div>
 
           <!-- Setup notice if opened locally before GitHub Pages deploy -->
           <div class="setup-notice" id="local-notice" hidden>
-            <span data-i18n="hero.localNotice">กำลังดูตัวอย่างบนเครื่อง — เมื่ออัปโหลดขึ้น GitHub Pages + GitHub Releases ปุ่มดาวน์โหลดจะเชื่อมไฟล์ .exe อัตโนมัติทันที</span>
+            <span data-i18n="hero.localNotice">กำลังดูตัวอย่างบนเครื่อง — เมื่ออัปโหลดขึ้นโฮสต์ ปุ่มดาวน์โหลดและฟีดบันทึกการพัฒนาจะเชื่อมกับรุ่นล่าสุดอัตโนมัติทันที</span>
           </div>
 
-          <!-- INTERACTIVE MACOS WINDOW SHOWCASE -->
+          <!-- INTERACTIVE DESKTOP SHOWCASE -->
           <div class="showcase-wrap">
             <div class="showcase-tabs" role="tablist">
               <button class="sc-tab active" data-tab="doc" role="tab" aria-selected="true">
@@ -133,7 +171,7 @@
                 <span class="dot green"></span> AstraSheet
               </button>
               <button class="sc-tab" data-tab="installer" role="tab" aria-selected="false">
-                <span class="dot purple"></span> macOS Installer
+                <span class="dot purple"></span> Astra Installer
               </button>
             </div>
 
@@ -145,7 +183,7 @@
                   <span class="tl green"></span>
                 </div>
                 <div class="mac-title" id="mock-title">รายงานโครงการประจำปี.astradoc — AstraDoc</div>
-                <div class="mac-tb-badge" id="mock-badge">Word Standard • 11pt</div>
+                <div class="mac-tb-badge" id="mock-badge">AstraDoc • 11pt</div>
               </div>
 
               <!-- Pane: AstraDoc -->
@@ -167,7 +205,7 @@
                   </aside>
                   <div class="mock-paper">
                     <div class="mp-h1">รายงานสรุปผลโครงการประจำปี 2569</div>
-                    <div class="mp-p">จัดหน้าเอกสารด้วยขนาดตัวอักษรมาตรฐาน Microsoft Word (11pt, ระยะบรรทัด 1.45) รองรับตาราง สมการคณิตศาสตร์ KaTeX ฟอนต์ระบบ Windows และบรรณานุกรม APA 7th Edition ครบทั้ง 10 แหล่งที่มา</div>
+                    <div class="mp-p">จัดหน้าเอกสารด้วยขนาดตัวอักษรมาตรฐานสากล (11pt, ระยะบรรทัด 1.45) รองรับตาราง สมการคณิตศาสตร์ ฟอนต์ระบบ Windows และบรรณานุกรม APA 7th Edition ครบทั้ง 10 แหล่งที่มา</div>
                     <div class="mp-apa">
                       <strong>References (APA 7th)</strong>
                       <p>American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7th ed.).</p>
@@ -181,9 +219,9 @@
                 <div class="mock-ribbon">
                   <span class="mr-pill orange">16:9 Widescreen</span>
                   <span class="mr-pill">Prompt • 36 pt</span>
-                  <span class="mr-pill">Shapes &amp; Stickers</span>
+                  <span class="mr-pill">Import .pptx / .ppsx</span>
                   <span class="mr-pill">Laser &amp; Pen</span>
-                  <span class="mr-pill">.pptx / PNG 2×</span>
+                  <span class="mr-pill">Export .pptx / PNG 2×</span>
                 </div>
                 <div class="mock-present-stage">
                   <div class="mp-slides">
@@ -193,10 +231,10 @@
                   </div>
                   <div class="mp-canvas">
                     <div class="mp-slide-kicker">ASTRA PRESENT STUDIO</div>
-                    <div class="mp-slide-title">ออกแบบสไลด์และโปสเตอร์<br />ระดับมืออาชีพในโหมดมืด</div>
+                    <div class="mp-slide-title">สร้างและเปิดไฟล์งานนำเสนอ<br />ออกแบบสไลด์ระดับมืออาชีพในโหมดมืด</div>
                     <div class="mp-slide-pills">
-                      <span>PowerPoint .pptx</span>
-                      <span>Canva Elements</span>
+                      <span>Open .pptx / .ppsx</span>
+                      <span>Design Studio</span>
                       <span>2× Retina PNG</span>
                     </div>
                   </div>
@@ -219,16 +257,16 @@
                     </thead>
                     <tbody>
                       <tr><td class="rn">1</td><td class="hdr">รายการ</td><td class="hdr">ไตรมาส 1</td><td class="hdr">ไตรมาส 2</td><td class="hdr">รวม</td></tr>
-                      <tr><td class="rn">2</td><td>AstraDoc Enterprise</td><td>128,500</td><td>164,000</td><td class="num">292,500</td></tr>
-                      <tr><td class="rn">3</td><td>AstraPresent Studio</td><td>94,200</td><td>118,800</td><td class="num">213,000</td></tr>
-                      <tr><td class="rn">4</td><td>AstraSheet Pro</td><td>142,000</td><td>189,500</td><td class="num">331,500</td></tr>
+                      <tr><td class="rn">2</td><td>AstraDoc</td><td>128,500</td><td>164,000</td><td class="num">292,500</td></tr>
+                      <tr><td class="rn">3</td><td>AstraPresent</td><td>94,200</td><td>118,800</td><td class="num">213,000</td></tr>
+                      <tr><td class="rn">4</td><td>AstraSheet</td><td>142,000</td><td>189,500</td><td class="num">331,500</td></tr>
                       <tr><td class="rn">5</td><td class="tot">รวมทั้งหมด</td><td class="tot">364,700</td><td class="tot">472,300</td><td class="tot hi">837,000</td></tr>
                     </tbody>
                   </table>
                 </div>
               </div>
 
-              <!-- Pane: macOS Installer -->
+              <!-- Pane: Astra Installer -->
               <div class="mock-pane" data-pane="installer">
                 <div class="mock-inst-stage">
                   <div class="mi-side">
@@ -258,9 +296,9 @@
       <section class="section" id="suite">
         <div class="container">
           <div class="sec-head">
-            <span class="sec-kicker">CORE OFFICE SUITE</span>
+            <span class="sec-kicker">ASTRA OFFICE SUITE</span>
             <h2 data-i18n="suite.title">ครบทั้ง 3 โปรแกรมสำนักงานหลัก ในไฟล์ติดตั้งเดียว</h2>
-            <p data-i18n="suite.sub">ออกแบบให้ทำงานลื่นไหลเหมือน macOS และเข้ากันได้กับมาตรฐานไฟล์และขนาดฟอนต์ของ Microsoft Office</p>
+            <p data-i18n="suite.sub">ออกแบบให้ทำงานลื่นไหล สบายตา และรองรับไฟล์มาตรฐานสากลที่ใช้ร่วมกับผู้อื่นได้ทันที</p>
           </div>
 
           <div class="bento-3">
@@ -269,15 +307,15 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               </div>
               <h3>AstraDoc</h3>
-              <p class="card-tag" data-i18n="suite.docTag">แทนที่ Microsoft Word</p>
+              <p class="card-tag" data-i18n="suite.docTag">โปรแกรมจัดการเอกสารครบวงจร</p>
               <p class="card-desc" data-i18n="suite.docDesc">
-                จัดการเอกสารครบวงจร ฟอนต์มาตรฐาน Word 11pt (8–72pt รวม 10.5pt) ดึงฟอนต์ Windows ได้ทุกตัว พร้อมผู้ช่วยบรรณานุกรม APA 7 ครบ 10 แหล่งที่มา โหมดกระดาษมืด และส่งออก .docx / PDF
+                จัดหน้าเอกสารมาตรฐานสากล 11pt (8–72pt รวม 10.5pt) ดึงฟอนต์ระบบ Windows ได้ทุกตัว พร้อมผู้ช่วยบรรณานุกรม APA 7 ครบ 10 แหล่งที่มา โหมดกระดาษมืด และเปิด/ส่งออกไฟล์ .docx / PDF
               </p>
               <ul class="feat-pills">
                 <li>.docx / PDF</li>
                 <li>APA 7th</li>
-                <li>KaTeX Math</li>
-                <li>Windows Fonts</li>
+                <li>Math Formula</li>
+                <li>System Fonts</li>
               </ul>
             </article>
 
@@ -286,15 +324,15 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               </div>
               <h3>AstraPresent</h3>
-              <p class="card-tag" data-i18n="suite.presTag">แทนที่ PowerPoint &amp; Canva</p>
+              <p class="card-tag" data-i18n="suite.presTag">สตูดิโองานนำเสนอและออกแบบกราฟิก</p>
               <p class="card-desc" data-i18n="suite.presDesc">
-                สตูดิโอออกแบบสไลด์และกราฟิกที่รวมความยืดหยุ่นแบบ Canva กับขนาดฟอนต์มาตรฐาน PowerPoint (10–96pt) พร้อมเทมเพลต โหมดนำเสนอเต็มจอ ปากกา/เลเซอร์ และส่งออก .pptx / PNG 2×
+                สร้างสไลด์ โปสเตอร์ และงานนำเสนอได้อย่างอิสระ รองรับการเปิดไฟล์ .pptx / .ppsx เข้ามาแก้ไขและนำเสนอได้ทันที พร้อมโหมดนำเสนอเต็มจอ ปากกา/เลเซอร์ และส่งออก .pptx / PNG 2×
               </p>
               <ul class="feat-pills">
-                <li>.pptx / PNG 2×</li>
-                <li>Dark Studio</li>
+                <li>Open &amp; Export .pptx</li>
+                <li>.ppsx Show</li>
                 <li>Laser &amp; Pen</li>
-                <li>Templates</li>
+                <li>PNG 2×</li>
               </ul>
             </article>
 
@@ -303,9 +341,9 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
               </div>
               <h3>AstraSheet</h3>
-              <p class="card-tag" data-i18n="suite.sheetTag">แทนที่ Microsoft Excel</p>
+              <p class="card-tag" data-i18n="suite.sheetTag">โปรแกรมตารางคำนวณและวิเคราะห์ข้อมูล</p>
               <p class="card-desc" data-i18n="suite.sheetDesc">
-                ตารางคำนวณมาตรฐาน Excel (11pt, แถว 24px) พร้อมผู้ช่วยสร้างสูตร (fx) แยกหมวดหมู่กว่า 65 สูตร แนะนำสูตรอัตโนมัติ ลาก Fill Handle กราฟเรียลไทม์ และรองรับ .xlsx / CSV
+                จัดการตารางคำนวณ (11pt, แถว 24px) พร้อมผู้ช่วยสร้างสูตร (fx) แยกหมวดหมู่กว่า 65 ฟังก์ชัน แนะนำสูตรอัตโนมัติ ลาก Fill Handle กราฟเรียลไทม์ และเปิด/ส่งออก .xlsx / CSV
               </p>
               <ul class="feat-pills">
                 <li>.xlsx / CSV</li>
@@ -324,7 +362,7 @@
           <div class="sec-head">
             <span class="sec-kicker">ASTRA ECOSYSTEM ROADMAP</span>
             <h2 data-i18n="eco.title">รองรับโปรแกรมอื่นๆ ในเครือ Astra ในอนาคต</h2>
-            <p data-i18n="eco.sub">ในตัวติดตั้งสามารถเลือกจองโปรแกรมในเครือเพิ่มเติมล่วงหน้าได้ เพื่อรองรับการอัปเดตแบบโมดูลาร์ในอนาคต</p>
+            <p data-i18n="eco.sub">ในตัวติดตั้งสามารถเลือกจองโปรแกรมในเครือเพิ่มเติมล่วงหน้าได้ เพื่อรองรับการอัปเดตแบบโมดูลาร์</p>
           </div>
 
           <div class="eco-grid">
@@ -336,7 +374,7 @@
             <div class="eco-card">
               <div class="eco-top"><span class="eco-dot purple"></span><span class="eco-pill" data-i18n="eco.soon">เร็วๆ นี้</span></div>
               <h3>AstraNote</h3>
-              <p data-i18n="eco.note">สมุดโน้ตและฐานความรู้ทีมสไตล์ Notion</p>
+              <p data-i18n="eco.note">สมุดโน้ตและฐานความรู้ทีมแบบโมดูลาร์</p>
             </div>
             <div class="eco-card">
               <div class="eco-top"><span class="eco-dot pink"></span><span class="eco-pill" data-i18n="eco.soon">เร็วๆ นี้</span></div>
@@ -352,37 +390,60 @@
         </div>
       </section>
 
-      <!-- INSTALL & UNINSTALL GUIDE -->
-      <section class="section" id="install">
+      <!-- DEVELOPMENT CHANGELOG SECTION -->
+      <section class="section" id="changelog">
         <div class="container">
           <div class="sec-head">
-            <span class="sec-kicker">ONE-FILE INSTALLER &amp; CLEAN UNINSTALL</span>
-            <h2 data-i18n="inst.title">ติดตั้งง่ายใน 3 ขั้นตอน และถอนการติดตั้งได้อย่างสะอาด</h2>
-            <p data-i18n="inst.sub">ไฟล์เดียวจบ เลือกโฟลเดอร์ได้ สร้างชอร์ตคัตอัตโนมัติ และไม่แตะต้องเอกสารงานของคุณเมื่อถอนการติดตั้ง</p>
+            <span class="sec-kicker">DEVELOPMENT LOG</span>
+            <h2 data-i18n="log.title">บันทึกการพัฒนา &amp; ประวัติอัปเดต</h2>
+            <p data-i18n="log.sub">ติดตามความคืบหน้า ฟีเจอร์ใหม่ และการปรับปรุงในแต่ละเวอร์ชัน พร้อมเชื่อมต่อรุ่นอัปเดตล่าสุดอัตโนมัติ</p>
+          </div>
+
+          <div class="changelog-controls">
+            <div class="cl-filters" role="tablist">
+              <button class="cl-filter active" data-filter="all" data-i18n="log.fAll">ทั้งหมด</button>
+              <button class="cl-filter" data-filter="new" data-i18n="log.fNew">ฟีเจอร์ใหม่</button>
+              <button class="cl-filter" data-filter="improve" data-i18n="log.fImp">ปรับปรุง</button>
+              <button class="cl-filter" data-filter="fix" data-i18n="log.fFix">แก้ไขบั๊ก</button>
+            </div>
+            <span class="cl-live-status" id="cl-live-status" data-i18n="log.synced">แสดงบันทึกการพัฒนาล่าสุด</span>
+          </div>
+
+          <div class="changelog-timeline" id="changelog-timeline"></div>
+        </div>
+      </section>
+
+      <!-- INSTALL & UNINSTALL GUIDE -->
+      <section class="section alt-bg" id="install">
+        <div class="container">
+          <div class="sec-head">
+            <span class="sec-kicker">ONE-FILE INSTALLER &amp; INSTANT UPDATE</span>
+            <h2 data-i18n="inst.title">ติดตั้งง่ายใน 3 ขั้นตอน พร้อมอัปเดตและถอนการติดตั้งได้สะอาด</h2>
+            <p data-i18n="inst.sub">ไฟล์เดียวจบ เลือกโฟลเดอร์ได้ สร้างทางลัดอัตโนมัติ อัปเดตจากในโปรแกรมได้ทันที และไม่แตะต้องเอกสารงานของคุณ</p>
           </div>
 
           <div class="steps-3">
             <div class="step-card">
               <div class="step-num">1</div>
               <h3 data-i18n="inst.s1Title">ดาวน์โหลดและดับเบิลคลิก</h3>
-              <p data-i18n="inst.s1Desc">เปิดไฟล์ Astra-Office-Setup-2.0.0.exe (หาก Windows SmartScreen แจ้งเตือน กด More info → Run anyway เนื่องจากเป็นซอฟต์แวร์อิสระ)</p>
+              <p data-i18n="inst.s1Desc">เปิดไฟล์ Astra-Office-Setup-2.1.0.exe (หาก Windows แจ้งเตือนไฟล์ใหม่ ให้กด More info → Run anyway)</p>
             </div>
             <div class="step-card">
               <div class="step-num">2</div>
               <h3 data-i18n="inst.s2Title">เลือกโปรแกรม &amp; ตำแหน่งติดตั้ง</h3>
-              <p data-i18n="inst.s2Desc">เลือกชุด Office และโปรแกรมในเครือ ระบุโฟลเดอร์ปลายทาง พร้อมติ๊กสร้างชอร์ตคัตบน Desktop / Start Menu และเชื่อมโยงนามสกุลไฟล์</p>
+              <p data-i18n="inst.s2Desc">เลือกชุดโปรแกรมและโปรแกรมในเครือ ระบุโฟลเดอร์ปลายทาง พร้อมติ๊กสร้างทางลัดบน Desktop / Start Menu และเชื่อมโยงนามสกุลไฟล์</p>
             </div>
             <div class="step-card">
               <div class="step-num">3</div>
-              <h3 data-i18n="inst.s3Title">เปิดใช้งาน หรือถอนการติดตั้งได้ทุกเมื่อ</h3>
-              <p data-i18n="inst.s3Desc">ใช้งานได้ทันที และสามารถถอนการติดตั้งผ่าน Windows Settings → Installed Apps หรือ Start Menu โดยเอกสารใน Documents\Astra Office จะยังปลอดภัย</p>
+              <h3 data-i18n="inst.s3Title">อัปเดตในตัว หรือถอนการติดตั้งได้ทุกเมื่อ</h3>
+              <p data-i18n="inst.s3Desc">เมื่อมีเวอร์ชันใหม่สามารถกดปุ่มอัปเดตมุมขวาบนของโปรแกรมได้ทันที หรือถอนการติดตั้งผ่าน Windows Settings โดยเอกสารใน Documents\Astra Office จะยังปลอดภัย</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- SYSTEM REQUIREMENTS -->
-      <section class="section alt-bg" id="requirements">
+      <section class="section" id="requirements">
         <div class="container req-box">
           <div>
             <span class="sec-kicker">SYSTEM REQUIREMENTS</span>
@@ -416,11 +477,12 @@
       <div class="container footer-inner">
         <div class="footer-brand">
           <img src="./icon.png" alt="Astra Office" width="24" height="24" />
-          <span><strong>Astra Office</strong> • <span id="footer-version">v2.0.0</span> • MIT License</span>
+          <span><strong>Astra Office</strong> • <span id="footer-version">v2.1.0</span> • MIT License</span>
         </div>
         <div class="footer-links">
           <a href="#download" data-i18n="footer.dl">ดาวน์โหลด</a>
-          <a id="footer-releases" href="#install" data-i18n="footer.rel">GitHub Releases</a>
+          <a href="#changelog" data-i18n="footer.log">บันทึกการพัฒนา</a>
+          <a id="footer-releases" href="#changelog" data-i18n="footer.rel">รุ่นทั้งหมด</a>
           <a href="#requirements" data-i18n="footer.req">สเปกเครื่อง</a>
         </div>
       </div>
@@ -430,3 +492,4 @@
     <script src="./app.js"></script>
   </body>
 </html>
+
